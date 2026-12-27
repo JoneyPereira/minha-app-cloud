@@ -1,0 +1,19 @@
+services:
+  api-3403:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: minha-app-cloud:3403-v1
+    container_name: api-3403
+    ports:
+      - "8080:8080"
+    environment:
+      - ALUNO_ID=aluno-3403
+      - DEVICE_ID=sensor-3403
+    networks:
+      - cloud-net-3403
+    restart: unless-stopped
+
+networks:
+  cloud-net-3403:
+    driver: bridge
